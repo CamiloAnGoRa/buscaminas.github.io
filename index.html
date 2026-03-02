@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscaminas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-wrapper" id="game-wrapper">
+        <div class="header-panel">
+            <div class="lcd-display" id="mine-counter">010</div>
+            <button class="smiley-btn" id="reset-btn" title="Nuevo juego">😀</button>
+            <div class="lcd-display" id="timer">000</div>
+        </div>
+
+        <div class="mode-selector">
+            <label for="difficulty">MODO:</label>
+            <select id="difficulty">
+                <option value="easy">Fácil (9×9, 10💣)</option>
+                <option value="medium">Medio (16×16, 40💣)</option>
+                <option value="hard">Difícil (16×30, 99💣)</option>
+            </select>
+        </div>
+
+        <div class="board-container">
+            <div id="board"></div>
+        </div>
+
+        <div class="bottom-controls">
+            <button class="control-btn blue" id="restart-btn">
+                <span class="icon">↻</span>
+                <span>RESTART</span>
+            </button>
+            <button class="control-btn green" id="flag-mode-btn">
+                <span class="icon">🚩</span>
+                <span id="flag-label">FLAG OFF</span>
+            </button>
+            <button class="control-btn purple" id="settings-btn">
+                <span class="icon">⚙️</span>
+                <span>SETTINGS</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>SETTINGS</h2>
+                <button class="modal-close" id="close-settings">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-row">
+                    <label>Sonido</label>
+                    <div class="toggle" id="sound-toggle" data-on="true">
+                        <div class="toggle-knob"></div>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <label>Marcas de pregunta (?)</label>
+                    <div class="toggle" id="question-toggle" data-on="false">
+                        <div class="toggle-knob"></div>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <label>Tema</label>
+                </div>
+                <div class="theme-selector">
+                    <div class="theme-option active" id="theme-classic" data-theme="classic">
+                        <div class="theme-preview classic-preview">
+                            <div class="preview-cell"></div>
+                            <div class="preview-cell r"></div>
+                            <div class="preview-cell"></div>
+                            <div class="preview-cell r num">1</div>
+                            <div class="preview-cell r num g">2</div>
+                            <div class="preview-cell r"></div>
+                        </div>
+                        <span>Classic</span>
+                    </div>
+                    <div class="theme-option" id="theme-dark" data-theme="dark">
+                        <div class="theme-preview dark-preview">
+                            <div class="preview-cell"></div>
+                            <div class="preview-cell r"></div>
+                            <div class="preview-cell"></div>
+                            <div class="preview-cell r num">1</div>
+                            <div class="preview-cell r num g">2</div>
+                            <div class="preview-cell r"></div>
+                        </div>
+                        <span>Dark</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn apply" id="apply-settings">APPLY</button>
+                <button class="modal-btn cancel" id="cancel-settings">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="result-overlay" id="result-overlay">
+        <div class="result-box">
+            <div class="result-emoji" id="result-emoji">😎</div>
+            <div class="result-title" id="result-title">¡GANASTE!</div>
+            <div class="result-stats" id="result-stats"></div>
+            <button class="modal-btn apply" id="play-again-btn">JUGAR DE NUEVO</button>
+        </div>
+    </div>
+
+    <script src="logica.js"></script>
+</body>
+
+</html>
